@@ -1,0 +1,31 @@
+[project]
+name = "portfolio-multi-agent"
+version = "0.1.0"
+description = "A LangGraph multi-agent portfolio analysis application"
+requires-python = ">=3.11"
+dependencies = [
+  "langgraph>=0.2",
+  "tavily-python>=0.5",
+  "python-dotenv>=1.0",
+  "streamlit>=1.57",
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[project.scripts]
+portfolio-agent = "main:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["main", "api"]
+packages = ["src", "src.agents", "src.tools"]
